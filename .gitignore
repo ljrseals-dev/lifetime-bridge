@@ -1,0 +1,15 @@
+build/
+build-*/
+cmake-build-*/
+compile_commands.json
+.cache/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+.DS_Store
+.idea/
+.vscode/
+*.user
+CMakeUserPresets.json

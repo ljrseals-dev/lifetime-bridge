@@ -1,0 +1,23 @@
+# lifetime-bridge — compact context for offline LLMs
+
+Project: C++20 ownership/lifetime research scaffold.
+Purpose: Extract kernel-style lifetime rules (FFI tokens, DMA map/unmap order, drain-before-destroy, partial-init rollback) into pure C++20 primitives usable by a modular game engine.
+
+Key types (include/lifetime/):
+- Token          — opaque, non-copyable ownership proof; move-only.
+- Handle         — typed non-owning view that is only valid while the Token lives.
+- Mapping        — RAII CPU mapping of a buffer; destructor forces unmap.
+- RefDrain       — waits for outstanding references / work items before allowing destroy.
+- InitGuard      — reverse-order rollback on partial construction failure.
+
+Rules:
+- No raw owning pointers in public headers.
+- Every boundary that looks like “unsafe” has a SAFETY comment stating the invariant.
+- Tests under ASan are the proof; do not claim a fix without a green test.
+- Map patterns to engine modules: RHI buffers/textures, asset handles, job-system shutdown, subsystem init.
+
+Build: cmake -S . -B build && cmake --build build && ctest --test-dir build
+Preferred: add -fsanitize=address,undefined.
+
+License: MIT.
+Status: scaffold only; keep minimal so patterns can be lifted.
